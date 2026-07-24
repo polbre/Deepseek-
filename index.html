@@ -2,118 +2,124 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>GrapesJS 可视化网页编辑器 · Pro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>GrapesJS 可视化网页编辑器 · Pro+</title>
 
-  <!--
-    ==================== GrapesJS 资源 ====================
-    如需完全离线：请将下方两个 .js 文件下载到同目录，并修改 src 为本地路径
-    - https://unpkg.com/grapesjs@0.21.11/dist/grapes.min.js
-    - https://unpkg.com/grapesjs-preset-webpage@1.0.2/dist/grapesjs-preset-webpage.min.js
-  -->
+  <!-- GrapesJS 核心库 -->
   <link rel="stylesheet" href="https://unpkg.com/grapesjs@0.21.11/dist/css/grapes.min.css">
   <script src="https://unpkg.com/grapesjs@0.21.11/dist/grapes.min.js"></script>
   <script src="https://unpkg.com/grapesjs-preset-webpage@1.0.2/dist/grapesjs-preset-webpage.min.js"></script>
 
-  <!-- ==================== 主题与全局样式 ==================== -->
   <style>
     :root {
       --brand: #6366F1; --brand-hover: #5558e0; --brand-active: #484bcc;
       --brand-light: rgba(99,102,241,0.12); --brand-glow: rgba(99,102,241,0.28);
       --bg-base: #f5f5f7; --bg-surface: #ffffff; --bg-surface-secondary: #fafafa;
-      --bg-elevated: #ffffff; --bg-overlay: rgba(255,255,255,0.78); --bg-input: #f1f1f4;
-      --bg-input-focus: #ffffff; --bg-selection: rgba(99,102,241,0.15);
-      --bg-scrollbar: rgba(0,0,0,0.12); --bg-scrollbar-track: transparent;
+      --bg-elevated: #ffffff; --bg-overlay: rgba(255,255,255,0.82); --bg-input: #f1f1f4;
+      --bg-selection: rgba(99,102,241,0.15); --bg-scrollbar: rgba(0,0,0,0.12);
       --text-primary: #1d1d1f; --text-secondary: #6e6e73; --text-tertiary: #aeaeb2;
-      --text-placeholder: #c7c7cc; --text-inverse: #ffffff;
-      --border-default: rgba(0,0,0,0.08); --border-strong: rgba(0,0,0,0.15); --border-focus: var(--brand);
-      --shadow-sm: 0 1px 3px rgba(0,0,0,0.04),0 1px 2px rgba(0,0,0,0.06);
-      --shadow-md: 0 4px 12px rgba(0,0,0,0.05),0 2px 6px rgba(0,0,0,0.07);
-      --shadow-lg: 0 12px 36px rgba(0,0,0,0.07),0 4px 16px rgba(0,0,0,0.06);
-      --shadow-xl: 0 20px 60px rgba(0,0,0,0.10),0 8px 24px rgba(0,0,0,0.08);
-      --shadow-inset: inset 0 1px 3px rgba(0,0,0,0.06);
-      --radius-xs: 6px; --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-xl: 20px; --radius-2xl: 24px; --radius-full: 9999px;
+      --border-default: rgba(0,0,0,0.08); --border-strong: rgba(0,0,0,0.15);
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.04); --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+      --shadow-lg: 0 12px 36px rgba(0,0,0,0.08); --shadow-xl: 0 20px 60px rgba(0,0,0,0.12);
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-xl: 20px; --radius-full: 9999px;
       --ease-out: cubic-bezier(0.16,1,0.3,1); --ease-spring: cubic-bezier(0.34,1.56,0.64,1);
-      --duration-fast: 0.15s; --duration-normal: 0.22s; --duration-slow: 0.32s;
-      --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-      --font-mono: 'SF Mono', 'Cascadia Code', 'Consolas', 'Monaco', monospace;
-      --toolbar-height: 50px; --statusbar-height: 30px;
+      --duration-fast: 0.15s; --duration-normal: 0.22s;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      --font-mono: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+      --file-panel-width: 260px;
     }
     [data-theme="dark"] {
       --bg-base: #1c1c1e; --bg-surface: #2c2c2e; --bg-surface-secondary: #343437;
       --bg-elevated: #3a3a3c; --bg-overlay: rgba(30,30,32,0.82); --bg-input: #3a3a3c;
-      --bg-input-focus: #444446; --bg-selection: rgba(99,102,241,0.22);
-      --bg-scrollbar: rgba(255,255,255,0.18);
-      --text-primary: #f5f5f7; --text-secondary: #a1a1a6; --text-tertiary: #6e6e73; --text-placeholder: #636366;
+      --bg-selection: rgba(99,102,241,0.22); --bg-scrollbar: rgba(255,255,255,0.18);
+      --text-primary: #f5f5f7; --text-secondary: #a1a1a6; --text-tertiary: #6e6e73;
       --border-default: rgba(255,255,255,0.10); --border-strong: rgba(255,255,255,0.18);
-      --shadow-sm: 0 1px 2px rgba(0,0,0,0.25); --shadow-md: 0 4px 12px rgba(0,0,0,0.30);
-      --shadow-lg: 0 12px 36px rgba(0,0,0,0.35); --shadow-xl: 0 20px 60px rgba(0,0,0,0.45);
-      --shadow-inset: inset 0 1px 3px rgba(0,0,0,0.20);
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.3); --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+      --shadow-lg: 0 12px 36px rgba(0,0,0,0.5); --shadow-xl: 0 20px 60px rgba(0,0,0,0.6);
     }
     * { box-sizing: border-box; margin:0; padding:0; }
-    html,body { height:100%; width:100%; overflow:hidden; font-family:var(--font-sans); font-size:13px; color:var(--text-primary); background:var(--bg-base); transition:background var(--duration-slow), color var(--duration-slow); }
+    html,body { height:100%; width:100%; overflow:hidden; font-family:var(--font-sans); font-size:13px; color:var(--text-primary); background:var(--bg-base); transition: background 0.3s, color 0.3s; }
     #app-container { display:flex; flex-direction:column; height:100vh; }
-    /* 加载失败提示 */
-    #load-error {
-      display:none; padding:10px 20px; background:#ff3b30; color:#fff; font-weight:600; text-align:center;
-      font-size:14px; position:fixed; top:0; left:0; right:0; z-index:10000;
-    }
-  </style>
-  <style>
-    /* 内联 GrapesJS 深度美化及 UI 组件样式 (为节省长度，实际效果已保留) */
-    ::-webkit-scrollbar { width:6px; height:6px; }
-    ::-webkit-scrollbar-track { background:var(--bg-scrollbar-track); border-radius:var(--radius-full); }
-    ::-webkit-scrollbar-thumb { background:var(--bg-scrollbar); border-radius:var(--radius-full); }
+    /* 加载错误 */
+    #load-error { display:none; padding:8px 20px; background:#ff3b30; color:#fff; font-weight:600; text-align:center; z-index:10000; position:fixed; top:0; left:0; right:0; }
+    
+    /* 工具栏 */
     #custom-toolbar {
-      display:flex; align-items:center; height:var(--toolbar-height); padding:0 18px; gap:10px;
+      display:flex; align-items:center; height:50px; padding:0 16px; gap:8px;
       background:var(--bg-overlay); backdrop-filter:blur(28px) saturate(180%);
       border-bottom:1px solid var(--border-default); z-index:100; flex-shrink:0;
     }
-    .toolbar-brand { font-weight:700; font-size:14px; display:flex; align-items:center; gap:8px; }
-    .brand-dot { width:9px; height:9px; border-radius:50%; background:var(--brand); box-shadow:0 0 10px var(--brand-glow); }
+    .tb-brand { font-weight:700; font-size:14px; display:flex; align-items:center; gap:6px; }
+    .tb-dot { width:9px; height:9px; border-radius:50%; background:var(--brand); box-shadow:0 0 10px var(--brand-glow); }
     .tb-btn {
-      display:inline-flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px;
+      display:inline-flex; align-items:center; gap:4px; padding:6px 12px; border-radius:8px;
       font-size:12px; font-weight:500; cursor:pointer; border:none; white-space:nowrap;
-      transition: all 0.15s var(--ease-out); background:transparent; color:var(--text-secondary);
+      background:transparent; color:var(--text-secondary); transition: all 0.15s var(--ease-out);
     }
-    .tb-btn:hover { background:var(--bg-selection); color:var(--text-primary); transform:translateY(-0.5px); box-shadow:0 2px 8px rgba(0,0,0,0.08); }
+    .tb-btn:hover { background:var(--bg-selection); color:var(--text-primary); transform:translateY(-0.5px); }
     .tb-btn:active { transform:scale(0.96); }
     .tb-btn-primary { background:var(--brand) !important; color:#fff !important; font-weight:600; }
-    .tb-btn-primary:hover { background:var(--brand-hover) !important; box-shadow:0 2px 10px rgba(0,0,0,0.08),0 0 18px var(--brand-glow); }
-    .theme-toggle-track { width:42px; height:24px; border-radius:9999px; background:var(--border-strong); cursor:pointer; position:relative; transition:all 0.22s; }
-    .theme-toggle-track:hover { border:1.5px solid var(--brand); }
-    .toggle-thumb { position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,0.2); transition:all 0.22s var(--ease-spring); }
-    [data-theme="dark"] .theme-toggle-track { background:var(--brand); }
-    [data-theme="dark"] .toggle-thumb { left:20px; }
+    .tb-btn-primary:hover { background:var(--brand-hover) !important; box-shadow:0 0 16px var(--brand-glow); }
+    .theme-toggle { width:40px; height:22px; border-radius:9999px; background:var(--border-strong); cursor:pointer; position:relative; border:1.5px solid transparent; transition:all 0.2s; }
+    .theme-toggle:hover { border-color:var(--brand); }
+    .theme-toggle::after { content:''; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,0.2); transition:all 0.25s var(--ease-spring); }
+    [data-theme="dark"] .theme-toggle { background:var(--brand); border-color:var(--brand); }
+    [data-theme="dark"] .theme-toggle::after { left:20px; }
+    
+    /* 主体布局 */
+    #main-layout { display:flex; flex:1; overflow:hidden; }
+    
+    /* 文件面板 */
+    #file-panel {
+      width: var(--file-panel-width); background:var(--bg-overlay); backdrop-filter:blur(24px);
+      border-right:1px solid var(--border-default); display:flex; flex-direction:column;
+      transition: width 0.25s var(--ease-out); overflow:hidden; flex-shrink:0;
+    }
+    #file-panel.collapsed { width:0; border-right:none; }
+    #file-panel-header {
+      padding:10px 12px; border-bottom:1px solid var(--border-default); font-weight:600; font-size:13px;
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    #file-tree { flex:1; overflow-y:auto; padding:8px 4px; }
+    .file-node {
+      display:flex; align-items:center; padding:5px 10px; border-radius:6px; cursor:pointer;
+      font-size:12px; gap:6px; color:var(--text-secondary); transition:background 0.1s;
+    }
+    .file-node:hover { background:var(--bg-selection); }
+    .file-node.active { background:var(--brand-light); color:var(--brand); font-weight:500; }
+    .file-node .icon { font-size:15px; width:18px; text-align:center; }
+    
+    /* 编辑器区域 */
+    #editor-area { flex:1; display:flex; flex-direction:column; overflow:hidden; }
+    #gjs-container { flex:1; overflow:hidden; position:relative; }
+    
+    /* 状态栏 */
     #custom-statusbar {
-      display:flex; align-items:center; height:var(--statusbar-height); padding:0 14px; gap:12px;
+      display:flex; align-items:center; height:28px; padding:0 12px; gap:10px;
       background:var(--bg-overlay); backdrop-filter:blur(20px); border-top:1px solid var(--border-default);
       font-size:11px; color:var(--text-tertiary); flex-shrink:0;
     }
     .status-dot { width:6px; height:6px; border-radius:50%; background:#34c759; animation:pulse 2.5s infinite; }
     @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.45;} }
+    
     /* Toast */
     #toast-container { position:fixed; top:70px; right:20px; z-index:9999; display:flex; flex-direction:column; gap:8px; }
-    .toast { padding:10px 18px; border-radius:12px; font-size:12px; backdrop-filter:blur(12px); animation:toastIn 0.4s; max-width:380px; }
-    @keyframes toastIn { from{opacity:0;transform:translateX(60px);} to{opacity:1;transform:translateX(0);} }
-    /* 模态框 */
-    .modal-overlay { position:fixed; inset:0; z-index:300; background:rgba(0,0,0,0.4); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity 0.2s; }
-    .modal-overlay.active { opacity:1; pointer-events:auto; }
-    .modal-dialog { background:var(--bg-elevated); border-radius:20px; box-shadow:var(--shadow-xl); width:550px; max-height:75vh; display:flex; flex-direction:column; overflow:hidden; transform:translateY(20px); transition:all 0.2s var(--ease-spring); }
-    .modal-overlay.active .modal-dialog { transform:translateY(0); }
-    .modal-header { padding:14px 18px; border-bottom:1px solid var(--border-default); font-weight:700; display:flex; }
-    .modal-body { flex:1; overflow-y:auto; padding:16px; }
-    .modal-footer { padding:12px 18px; border-top:1px solid var(--border-default); display:flex; gap:8px; }
-    .file-tree-item { display:flex; align-items:center; gap:8px; padding:6px; border-radius:6px; font-size:12px; cursor:pointer; }
-    .file-tree-item:hover { background:var(--bg-selection); }
-    /* 源码面板 */
-    #code-panel { position:fixed; right:-520px; top:var(--toolbar-height); bottom:var(--statusbar-height); width:500px; z-index:200; background:var(--bg-elevated); border-left:1px solid var(--border-default); display:flex; flex-direction:column; transition:right 0.35s; border-radius:20px 0 0 20px; }
+    .toast { padding:10px 16px; border-radius:12px; font-size:12px; backdrop-filter:blur(12px); animation:toastIn 0.4s; max-width:350px; background:var(--bg-elevated); color:var(--text-primary); box-shadow:var(--shadow-lg); }
+    @keyframes toastIn { from{opacity:0;transform:translateX(40px);} to{opacity:1;transform:translateX(0);} }
+    
+    /* 源码面板 (复用) */
+    #code-panel {
+      position:fixed; right:-520px; top:50px; bottom:28px; width:480px; z-index:200;
+      background:var(--bg-elevated); border-left:1px solid var(--border-default);
+      display:flex; flex-direction:column; transition:right 0.35s; border-radius:20px 0 0 20px;
+    }
     #code-panel.open { right:0; }
-    #code-textarea { flex:1; width:100%; border:none; outline:none; resize:none; padding:14px; font-family:var(--font-mono); font-size:12px; background:var(--bg-surface); color:var(--text-primary); }
+    #code-textarea { flex:1; width:100%; border:none; outline:none; resize:none; padding:14px; font-family:var(--font-mono); font-size:12px; background:var(--bg-surface); color:var(--text-primary); tab-size:2; }
     .hidden-input { display:none; }
+    
     /* GrapesJS 覆盖 */
     .gjs-editor { background:var(--bg-base) !important; }
-    .gjs-pn-panels, .gjs-pn-panel { background:var(--bg-overlay) !important; backdrop-filter:blur(20px) !important; }
+    .gjs-pn-panels, .gjs-pn-panel { background:var(--bg-overlay) !important; backdrop-filter:blur(20px) !important; border-color:var(--border-default) !important; }
     .gjs-block { border-radius:12px !important; transition:all 0.15s; }
     .gjs-block:hover { border-color:var(--brand) !important; box-shadow:0 4px 12px var(--brand-glow); transform:translateY(-2px); }
     .gjs-field, .gjs-input { border-radius:8px !important; background:var(--bg-input) !important; }
@@ -121,65 +127,72 @@
 </head>
 <body data-theme="light">
 
-<div id="load-error">⚠️ GrapesJS 核心库加载失败，请检查网络或改用本地文件。</div>
+<div id="load-error">⚠️ GrapesJS 核心库加载失败，请检查网络或使用本地文件。</div>
 
 <div id="app-container">
   <!-- 工具栏 -->
   <div id="custom-toolbar">
-    <div class="toolbar-brand"><span class="brand-dot"></span>GrapesJS Pro</div>
-    <button class="tb-btn" id="btn-import-html">📄 导入HTML</button>
-    <button class="tb-btn" id="btn-import-css">🎨 导入CSS</button>
-    <button class="tb-btn" id="btn-import-folder">📁 导入文件夹</button>
+    <div class="tb-brand"><span class="tb-dot"></span>GrapesJS Pro</div>
+    <button class="tb-btn" id="btn-toggle-files" title="显示/隐藏文件面板">📂 文件</button>
+    <button class="tb-btn" id="btn-import-folder" title="一键导入整个文件夹">📁 导入文件夹</button>
+    <button class="tb-btn" id="btn-import-html">📄 HTML</button>
+    <button class="tb-btn" id="btn-import-css">🎨 CSS</button>
     <button class="tb-btn tb-btn-primary" id="btn-export">⬇ 导出</button>
     <button class="tb-btn" id="btn-view-code">⟨⟩ 源码</button>
     <button class="tb-btn" id="btn-clear">🗑 清空</button>
     <div style="flex:1;"></div>
     <span style="font-size:11px;">🌙</span>
-    <div class="theme-toggle-track" id="theme-toggle"><div class="toggle-thumb"></div></div>
+    <div class="theme-toggle" id="theme-toggle"></div>
     <span style="font-size:11px;">☀️</span>
   </div>
-  <div id="gjs-container"></div>
-  <div id="custom-statusbar">
-    <span class="status-dot"></span><span id="status-text">就绪</span>
-    <span style="flex:1;"></span><span id="status-theme">亮色</span>
-    <span>|</span><span id="status-components">组件: 0</span>
+
+  <!-- 主体 -->
+  <div id="main-layout">
+    <!-- 文件面板 -->
+    <div id="file-panel">
+      <div id="file-panel-header">
+        <span>📁 项目文件</span>
+        <button class="tb-btn" style="padding:2px 6px; font-size:14px;" id="btn-collapse-files">◀</button>
+      </div>
+      <div id="file-tree"></div>
+    </div>
+
+    <!-- 编辑器区域 -->
+    <div id="editor-area">
+      <div id="gjs-container"></div>
+      <div id="custom-statusbar">
+        <span class="status-dot"></span>
+        <span id="status-text">就绪</span>
+        <span style="flex:1;"></span>
+        <span id="status-theme">亮色</span>
+        <span>|</span>
+        <span id="status-components">组件: 0</span>
+      </div>
+    </div>
   </div>
 </div>
 
 <div id="toast-container"></div>
 
-<!-- 文件浏览器模态框 -->
-<div class="modal-overlay" id="file-browser-modal">
-  <div class="modal-dialog">
-    <div class="modal-header">📁 文件夹内容 <span style="flex:1;"></span><button class="tb-btn" id="btn-close-file-modal" style="padding:4px 10px;">✕</button></div>
-    <div class="modal-body" id="file-tree-container"></div>
-    <div class="modal-footer">
-      <span style="font-size:11px;color:var(--text-tertiary);" id="file-count-label">0 个文件</span>
-      <div style="flex:1;"></div>
-      <button class="tb-btn" id="btn-cancel-import">取消</button>
-      <button class="tb-btn tb-btn-primary" id="btn-confirm-import">导入选中</button>
-    </div>
-  </div>
-</div>
-
 <!-- 源码面板 -->
 <div id="code-panel">
-  <div style="display:flex;align-items:center;padding:10px 16px;border-bottom:1px solid var(--border-default);background:var(--bg-surface-secondary);gap:8px;">
-    <span style="font-weight:700;">源码</span>
-    <button id="code-tab-html" style="padding:4px 10px;border-radius:8px;border:1px solid var(--border-default);background:var(--brand-light);color:var(--brand);font-weight:600;font-size:11px;">HTML</button>
-    <button id="code-tab-css" style="padding:4px 10px;border-radius:8px;border:1px solid var(--border-default);background:transparent;color:var(--text-secondary);font-size:11px;">CSS</button>
+  <div style="display:flex;align-items:center;padding:10px 14px;border-bottom:1px solid var(--border-default);gap:8px;">
+    <span style="font-weight:700;">源码编辑器</span>
+    <button id="code-tab-html" style="padding:3px 10px;border-radius:6px;border:1px solid var(--border-default);background:var(--brand-light);color:var(--brand);font-weight:600;font-size:11px;">HTML</button>
+    <button id="code-tab-css" style="padding:3px 10px;border-radius:6px;border:1px solid var(--border-default);background:transparent;color:var(--text-secondary);font-size:11px;">CSS</button>
     <div style="flex:1;"></div>
-    <button id="btn-refresh-code" class="tb-btn" style="padding:4px 8px;" title="手动刷新">🔄</button>
-    <button id="btn-close-code" class="tb-btn" style="padding:4px 10px;">✕</button>
+    <button id="btn-format-code" class="tb-btn" style="padding:3px 8px;" title="格式化代码">✨</button>
+    <button id="btn-close-code" class="tb-btn" style="padding:3px 8px;">✕</button>
   </div>
   <textarea id="code-textarea" spellcheck="false" placeholder="代码将显示在此..."></textarea>
-  <div style="padding:8px 16px;border-top:1px solid var(--border-default);display:flex;gap:8px;align-items:center;">
+  <div style="padding:6px 14px;border-top:1px solid var(--border-default);display:flex;align-items:center;gap:8px;">
     <span style="font-size:11px;color:var(--text-tertiary);" id="code-status">已同步</span>
     <div style="flex:1;"></div>
-    <button class="tb-btn tb-btn-primary" id="btn-apply-code">应用</button>
+    <button class="tb-btn tb-btn-primary" id="btn-apply-code">应用修改</button>
   </div>
 </div>
 
+<!-- 隐藏的文件输入 -->
 <input type="file" id="file-input-html" accept=".html,.htm" class="hidden-input">
 <input type="file" id="file-input-css" accept=".css" class="hidden-input">
 <input type="file" id="file-input-folder" webkitdirectory multiple class="hidden-input">
@@ -187,10 +200,8 @@
 <script>
 (function() {
   // ==================== 环境检测 ====================
-  if (typeof grapesjs === 'undefined' || typeof grapesjs.plugins === 'undefined') {
+  if (typeof grapesjs === 'undefined') {
     document.getElementById('load-error').style.display = 'block';
-    console.error('GrapesJS 或网页预设插件未加载，请检查 CDN 或改用本地文件。');
-    // 后续初始化会失败，但仍可显示界面
   }
 
   // ==================== 全局状态 ====================
@@ -199,7 +210,10 @@
   let codePanelVisible = false;
   let syncTimeout = null;
   let blobUrlMap = {};
-  let pendingFolderFiles = [];
+
+  // 文件系统: { name, path, type, content, modified }
+  let projectFiles = [];
+  let activeFileIndex = -1; // 当前激活的文件索引
 
   const $ = (s) => document.querySelector(s);
 
@@ -228,201 +242,380 @@
     setTheme(saved === 'dark' ? 'dark' : 'light');
   })();
 
-  // ==================== 源码面板 ====================
-  function openCodePanel() { $('#code-panel').classList.add('open'); codePanelVisible=true; refreshCodeContent(); }
-  function closeCodePanel() { $('#code-panel').classList.remove('open'); codePanelVisible=false; }
-  function refreshCodeContent() {
-    if(!editor || !codePanelVisible) return;
-    try {
-      $('#code-textarea').value = currentCodeTab==='html' ? editor.getHtml() : editor.getCss();
-      $('#code-status').textContent = '已同步';
-    } catch(e) { $('#code-status').textContent = '同步失败'; }
+  // ==================== 文件面板折叠 ====================
+  function toggleFilePanel() {
+    const panel = document.getElementById('file-panel');
+    panel.classList.toggle('collapsed');
+    document.getElementById('btn-collapse-files').textContent = panel.classList.contains('collapsed') ? '▶' : '◀';
+    if(editor) editor.refresh();
   }
-  function applyCode() {
-    if(!editor) return;
+  document.getElementById('btn-toggle-files').addEventListener('click', toggleFilePanel);
+  document.getElementById('btn-collapse-files').addEventListener('click', toggleFilePanel);
+
+  // ==================== 文件系统管理 ====================
+  function getFileExt(name) { return (name.split('.').pop()||'').toLowerCase(); }
+  function isHtmlFile(name) { return ['html','htm'].includes(getFileExt(name)); }
+  function isCssFile(name) { return getFileExt(name)==='css'; }
+  function isImageFile(name) { return ['png','jpg','jpeg','gif','svg','webp','ico','bmp'].includes(getFileExt(name)); }
+
+  function addProjectFile(fileObj) {
+    projectFiles.push(fileObj);
+    renderFileTree();
+  }
+
+  function removeProjectFile(index) {
+    projectFiles.splice(index,1);
+    if(activeFileIndex === index) setActiveFile(-1);
+    else if(activeFileIndex > index) activeFileIndex--;
+    renderFileTree();
+  }
+
+  function setActiveFile(index) {
+    if (activeFileIndex === index) return;
+    // 保存当前文件内容
+    if (activeFileIndex >=0 && activeFileIndex < projectFiles.length) {
+      saveCurrentFileContent();
+    }
+    activeFileIndex = index;
+    if (index >=0 && index < projectFiles.length) {
+      loadFileToEditor(projectFiles[index]);
+    }
+    renderFileTree();
+    updateCodePanelForActiveFile();
+  }
+
+  function saveCurrentFileContent() {
+    if (!editor || activeFileIndex <0) return;
+    const file = projectFiles[activeFileIndex];
+    if (!file) return;
+    if (file.type === 'html') {
+      file.content.body = editor.getHtml();
+      file.content.style = editor.getCss();
+    } else if (file.type === 'css') {
+      file.content = editor.getCss(); // 简单处理：CSS文件内容设为当前样式表
+    }
+    file.modified = true;
+  }
+
+  function loadFileToEditor(file) {
+    if (!editor) return;
+    if (file.type === 'html') {
+      editor.setComponents(file.content.body || '');
+      editor.setStyle(file.content.style || '');
+    } else if (file.type === 'css') {
+      // CSS文件：不改变画布，但可以编辑其内容
+      // 这里保持画布不变，但源码面板显示CSS
+    }
+    editor.refresh();
+    updateComponentCount();
+    updateStatus(`当前文件: ${file.name}`);
+  }
+
+  function renderFileTree() {
+    const tree = $('#file-tree');
+    tree.innerHTML = '';
+    projectFiles.forEach((file, idx) => {
+      const div = document.createElement('div');
+      div.className = `file-node${idx === activeFileIndex ? ' active' : ''}`;
+      const icon = file.type==='html'?'📄': (file.type==='css'?'🎨':'🖼️');
+      div.innerHTML = `<span class="icon">${icon}</span><span style="flex:1;overflow:hidden;text-overflow:ellipsis;">${file.name}</span>`;
+      div.addEventListener('click', () => setActiveFile(idx));
+      tree.appendChild(div);
+    });
+  }
+
+  function updateCodePanelForActiveFile() {
+    if (!codePanelVisible) return;
+    const file = activeFileIndex >=0 ? projectFiles[activeFileIndex] : null;
+    if (file && file.type === 'css') {
+      if (currentCodeTab !== 'css') switchCodeTab('css');
+      $('#code-textarea').value = file.content || '';
+      $('#code-status').textContent = 'CSS 文件';
+    } else if (file && file.type === 'html') {
+      if (currentCodeTab !== 'html') switchCodeTab('html');
+      // 显示完整HTML
+      const fullHtml = `<!DOCTYPE html>\n<html>\n<head><style>\n${file.content.style || ''}\n</style></head>\n<body>\n${file.content.body || ''}\n</body>\n</html>`;
+      $('#code-textarea').value = fullHtml;
+      $('#code-status').textContent = 'HTML 文件';
+    } else {
+      refreshCodeContent(); // 默认画布内容
+    }
+  }
+
+  // ==================== 导入处理 ====================
+  function readFileAsText(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error('读取失败'));
+      reader.readAsText(file);
+    });
+  }
+
+  async function importFolderFiles(files) {
+    if (!editor) { toast('编辑器未初始化', 'error'); return; }
+    // 清理旧的 Blob
+    for (let k in blobUrlMap) URL.revokeObjectURL(blobUrlMap[k]);
+    blobUrlMap = {};
+    projectFiles = [];
+    
+    const htmlFiles = [], cssFiles = [], imgFiles = [];
+    for (const file of files) {
+      const path = file.webkitRelativePath || file.name;
+      if (isHtmlFile(file.name)) htmlFiles.push({file, path});
+      else if (isCssFile(file.name)) cssFiles.push({file, path});
+      else if (isImageFile(file.name)) imgFiles.push({file, path});
+    }
+
+    // 处理图片 Blob
+    for (const {file, path} of imgFiles) {
+      const url = URL.createObjectURL(file);
+      blobUrlMap[path] = url;
+      blobUrlMap[file.name] = url;
+    }
+
+    // 读取HTML和CSS内容
+    for (const {file, path} of htmlFiles) {
+      try {
+        let html = await readFileAsText(file);
+        // 替换图片相对路径
+        const dir = path.substring(0, path.lastIndexOf('/')+1);
+        html = html.replace(/(src|href)=["']([^"']+)["']/gi, (m,attr,url)=>{
+          if (url.match(/^(https?:|data:|#|\/\/)/)) return m;
+          const key = resolveRelPath(dir, url);
+          return blobUrlMap[key] ? `${attr}="${blobUrlMap[key]}"` : m;
+        });
+        const parsed = parseHtmlContent(html);
+        projectFiles.push({
+          name: file.name, path, type: 'html',
+          content: { body: parsed.body, style: parsed.style },
+          modified: false
+        });
+      } catch(e) { console.warn('读取HTML失败', file.name, e); }
+    }
+
+    for (const {file, path} of cssFiles) {
+      try {
+        const css = await readFileAsText(file);
+        projectFiles.push({
+          name: file.name, path, type: 'css',
+          content: css,
+          modified: false
+        });
+      } catch(e) { console.warn('读取CSS失败', file.name, e); }
+    }
+
+    if (projectFiles.length === 0) {
+      toast('未找到可导入的HTML/CSS文件', 'warning');
+      return;
+    }
+
+    renderFileTree();
+    // 默认激活第一个HTML文件，否则第一个CSS
+    const firstHtml = projectFiles.findIndex(f=>f.type==='html');
+    const firstCss = projectFiles.findIndex(f=>f.type==='css');
+    setActiveFile(firstHtml >=0 ? firstHtml : (firstCss >=0 ? firstCss : 0));
+    toast(`导入成功：${htmlFiles.length} HTML, ${cssFiles.length} CSS, ${imgFiles.length} 图片`, 'success');
+    updateStatus('项目已加载');
+  }
+
+  function resolveRelPath(baseDir, rel) {
+    if (rel.startsWith('/')) return rel.substring(1);
+    const base = baseDir.split('/').filter(p=>p);
+    const parts = rel.split('/');
+    for (const p of parts) {
+      if (p === '..') base.pop();
+      else if (p !== '.' && p) base.push(p);
+    }
+    return base.join('/');
+  }
+
+  function parseHtmlContent(html) {
+    let body = html, style = '';
+    const bm = html.match(/<body[^>]*>([\s\S]*)<\/body>/i);
+    if (bm) body = bm[1].trim();
+    else body = html.replace(/<!DOCTYPE[^>]*>/i,'').replace(/<html[^>]*>/i,'').replace(/<\/html>/i,'').replace(/<head[^>]*>[\s\S]*?<\/head>/i,'').replace(/<body[^>]*>/i,'').replace(/<\/body>/i,'').trim();
+    const st = html.match(/<style[^>]*>[\s\S]*?<\/style>/gi);
+    if (st) st.forEach(s => { style += s.replace(/<style[^>]*>/i,'').replace(/<\/style>/i,'') + '\n'; });
+    return { body, style };
+  }
+
+  // 单文件导入
+  async function importSingleHtml(file) {
+    if (!editor) return;
     try {
-      if(currentCodeTab==='html') editor.setComponents($('#code-textarea').value);
-      else editor.setStyle($('#code-textarea').value);
-      editor.refresh();
-      updateComponentCount();
-      $('#code-status').textContent = '✅ 已应用';
-      toast('代码已应用', 'success', 1200);
+      const html = await readFileAsText(file);
+      const parsed = parseHtmlContent(html);
+      // 添加到项目文件
+      projectFiles.push({
+        name: file.name, path: file.name, type: 'html',
+        content: { body: parsed.body, style: parsed.style },
+        modified: false
+      });
+      renderFileTree();
+      setActiveFile(projectFiles.length-1);
+      toast('HTML 文件已导入', 'success');
+    } catch(e) { toast('导入失败', 'error'); }
+  }
+
+  async function importSingleCss(file) {
+    if (!editor) return;
+    try {
+      const css = await readFileAsText(file);
+      projectFiles.push({
+        name: file.name, path: file.name, type: 'css',
+        content: css, modified: false
+      });
+      renderFileTree();
+      setActiveFile(projectFiles.length-1);
+      toast('CSS 文件已导入', 'success');
+    } catch(e) { toast('导入失败', 'error'); }
+  }
+
+  // ==================== 源码面板（增强：格式化） ====================
+  function openCodePanel() { $('#code-panel').classList.add('open'); codePanelVisible=true; updateCodePanelForActiveFile(); }
+  function closeCodePanel() { $('#code-panel').classList.remove('open'); codePanelVisible=false; }
+  
+  function formatHTML(html) {
+    let result = '';
+    let indent = 0;
+    const tab = '  ';
+    html = html.replace(/>\s+</g, '><'); // 去除标签间空白
+    const tokens = html.split(/(<[^>]+>)/g).filter(Boolean);
+    for (let token of tokens) {
+      if (token.startsWith('</')) indent = Math.max(0, indent-1);
+      result += tab.repeat(indent) + token + '\n';
+      if (token.startsWith('<') && !token.startsWith('</') && !token.endsWith('/>') && !token.match(/<(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)/i)) {
+        indent++;
+      }
+    }
+    return result.trim();
+  }
+
+  function formatCSS(css) {
+    return css.replace(/\s*{\s*/g, ' {\n  ')
+              .replace(/\s*;\s*/g, ';\n  ')
+              .replace(/\s*}\s*/g, '\n}\n')
+              .replace(/\n\s+\n/g, '\n')
+              .replace(/\n{2,}/g, '\n');
+  }
+
+  function formatCode() {
+    const textarea = $('#code-textarea');
+    let code = textarea.value;
+    if (currentCodeTab === 'html') {
+      // 简单格式化
+      code = formatHTML(code);
+    } else {
+      code = formatCSS(code);
+    }
+    textarea.value = code;
+    $('#code-status').textContent = '代码已格式化';
+    toast('代码已格式化', 'info', 1200);
+  }
+
+  function refreshCodeContent() {
+    if (!editor) return;
+    try {
+      if (activeFileIndex >=0) {
+        updateCodePanelForActiveFile();
+      } else {
+        if (currentCodeTab==='html') $('#code-textarea').value = editor.getHtml() || '';
+        else $('#code-textarea').value = editor.getCss() || '';
+        $('#code-status').textContent = '已同步';
+      }
+    } catch(e) {}
+  }
+
+  function applyCodeToEditor() {
+    if (!editor) return;
+    const code = $('#code-textarea').value;
+    try {
+      if (activeFileIndex >=0) {
+        const file = projectFiles[activeFileIndex];
+        if (file.type === 'html') {
+          const parsed = parseHtmlContent(code);
+          file.content.body = parsed.body;
+          file.content.style = parsed.style;
+          editor.setComponents(parsed.body);
+          editor.setStyle(parsed.style);
+        } else if (file.type === 'css') {
+          file.content = code;
+          editor.setStyle(code);
+        }
+        editor.refresh();
+        updateComponentCount();
+        $('#code-status').textContent = '✅ 已应用';
+        toast('代码已应用', 'success', 1000);
+      } else {
+        if (currentCodeTab==='html') editor.setComponents(code);
+        else editor.setStyle(code);
+        editor.refresh();
+        updateComponentCount();
+        $('#code-status').textContent = '✅ 已应用';
+      }
     } catch(e) { toast('代码格式错误', 'error'); }
   }
+
+  function switchCodeTab(tab) {
+    currentCodeTab = tab;
+    document.getElementById('code-tab-html').style.background = tab==='html'?'var(--brand-light)':'transparent';
+    document.getElementById('code-tab-html').style.color = tab==='html'?'var(--brand)':'var(--text-secondary)';
+    document.getElementById('code-tab-css').style.background = tab==='css'?'var(--brand-light)':'transparent';
+    document.getElementById('code-tab-css').style.color = tab==='css'?'var(--brand)':'var(--text-secondary)';
+    refreshCodeContent();
+  }
+
   document.getElementById('btn-view-code').addEventListener('click', ()=> codePanelVisible?closeCodePanel():openCodePanel());
   document.getElementById('btn-close-code').addEventListener('click', closeCodePanel);
-  document.getElementById('btn-apply-code').addEventListener('click', applyCode);
-  document.getElementById('btn-refresh-code').addEventListener('click', refreshCodeContent);
-  document.getElementById('code-tab-html').addEventListener('click', ()=>{
-    currentCodeTab='html';
-    document.getElementById('code-tab-html').style.background='var(--brand-light)';
-    document.getElementById('code-tab-html').style.color='var(--brand)';
-    document.getElementById('code-tab-css').style.background='transparent';
-    document.getElementById('code-tab-css').style.color='var(--text-secondary)';
-    refreshCodeContent();
-  });
-  document.getElementById('code-tab-css').addEventListener('click', ()=>{
-    currentCodeTab='css';
-    document.getElementById('code-tab-css').style.background='var(--brand-light)';
-    document.getElementById('code-tab-css').style.color='var(--brand)';
-    document.getElementById('code-tab-html').style.background='transparent';
-    document.getElementById('code-tab-html').style.color='var(--text-secondary)';
-    refreshCodeContent();
-  });
+  document.getElementById('btn-apply-code').addEventListener('click', applyCodeToEditor);
+  document.getElementById('btn-format-code').addEventListener('click', formatCode);
+  document.getElementById('code-tab-html').addEventListener('click', ()=>switchCodeTab('html'));
+  document.getElementById('code-tab-css').addEventListener('click', ()=>switchCodeTab('css'));
   $('#code-textarea').addEventListener('input', ()=>{
     $('#code-status').textContent = '编辑中...';
     if(syncTimeout) clearTimeout(syncTimeout);
-    syncTimeout = setTimeout(applyCode, 1500);
+    syncTimeout = setTimeout(applyCodeToEditor, 1500);
+  });
+
+  // 快捷键
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey||e.ctrlKey) && e.key==='e') { e.preventDefault(); codePanelVisible?closeCodePanel():openCodePanel(); }
+    if (e.key==='Escape' && codePanelVisible) closeCodePanel();
+    if ((e.metaKey||e.ctrlKey) && e.key==='s') { e.preventDefault(); exportProject(); }
   });
 
   // ==================== 状态栏 ====================
   function updateStatus(msg) { $('#status-text').textContent = msg; }
   function updateComponentCount() {
-    if(editor) {
-      try { const c = editor.getComponents(); $('#status-components').textContent = '组件: ' + (c ? c.length : 0); } catch(e) {}
-    }
+    if(editor) try { const c = editor.getComponents(); $('#status-components').textContent = '组件: '+(c?c.length:0); } catch(e){}
   }
 
-  // ==================== 文件读取工具 ====================
-  function readAsText(file) {
-    return new Promise((resolve, reject) => {
-      const r = new FileReader();
-      r.onload = () => resolve(r.result);
-      r.onerror = () => reject(new Error('读取失败'));
-      r.readAsText(file);
-    });
-  }
-  function getExt(name) { return (name.split('.').pop()||'').toLowerCase(); }
-  function isHtml(name) { return ['html','htm'].includes(getExt(name)); }
-  function isCss(name) { return getExt(name)==='css'; }
-  function isImage(name) { return ['png','jpg','jpeg','gif','svg','webp','ico','bmp'].includes(getExt(name)); }
-
-  function cleanupBlobs() { for(let k in blobUrlMap) URL.revokeObjectURL(blobUrlMap[k]); blobUrlMap={}; }
-
-  // 解析 HTML 提取 body 和 style
-  function parseHtml(html) {
-    let body = html, style = '';
-    const bm = html.match(/<body[^>]*>([\s\S]*)<\/body>/i);
-    if(bm) body = bm[1].trim();
-    else body = html.replace(/<!DOCTYPE[^>]*>/i,'').replace(/<html[^>]*>/i,'').replace(/<\/html>/i,'').replace(/<head[^>]*>[\s\S]*?<\/head>/i,'').replace(/<body[^>]*>/i,'').replace(/<\/body>/i,'').trim();
-    const st = html.match(/<style[^>]*>[\s\S]*?<\/style>/gi);
-    if(st) st.forEach(s => { style += s.replace(/<style[^>]*>/i,'').replace(/<\/style>/i,'') + '\n'; });
-    return { body, style };
-  }
-
-  function resolveRel(baseDir, rel) {
-    if(rel.startsWith('/')) return rel.substring(1);
-    const base = baseDir.split('/').filter(p=>p);
-    const parts = rel.split('/');
-    for(const p of parts) {
-      if(p==='..') base.pop(); else if(p!=='.' && p) base.push(p);
-    }
-    return base.join('/');
-  }
-
-  // ==================== 文件浏览器 ====================
-  function showFileBrowser(files) {
-    pendingFolderFiles = files;
-    const tree = $('#file-tree-container');
-    tree.innerHTML = '';
-    files.forEach((f,idx)=>{
-      const div = document.createElement('div');
-      div.className = 'file-tree-item';
-      const icon = isHtml(f.name)?'📄': (isCss(f.name)?'🎨': (isImage(f.name)?'🖼️':'📎'));
-      div.innerHTML = `<input type="checkbox" checked data-index="${idx}"><span>${icon} ${f.webkitRelativePath || f.name}</span>`;
-      tree.appendChild(div);
-    });
-    $('#file-count-label').textContent = `${files.length} 个文件`;
-    $('#file-browser-modal').classList.add('active');
-  }
-  function hideFileBrowser() { $('#file-browser-modal').classList.remove('active'); }
-  document.getElementById('btn-close-file-modal').addEventListener('click', hideFileBrowser);
-  document.getElementById('btn-cancel-import').addEventListener('click', hideFileBrowser);
-  document.getElementById('btn-confirm-import').addEventListener('click', async ()=>{
-    const checks = document.querySelectorAll('#file-tree-container input:checked');
-    const selected = [];
-    checks.forEach(cb => {
-      const idx = parseInt(cb.dataset.index);
-      if(!isNaN(idx) && pendingFolderFiles[idx]) selected.push(pendingFolderFiles[idx]);
-    });
-    hideFileBrowser();
-    if(selected.length===0) { toast('未选择文件', 'warning'); return; }
-    await processImportFiles(selected);
-  });
-
-  async function processImportFiles(files) {
-    if(!editor) { toast('编辑器尚未初始化', 'error'); return; }
-    cleanupBlobs();
-    const htmls=[], csses=[], imgs=[];
-    for(const f of files) {
-      if(isHtml(f.name)) htmls.push(f);
-      else if(isCss(f.name)) csses.push(f);
-      else if(isImage(f.name)) imgs.push(f);
-    }
-    for(const f of imgs) {
-      try {
-        const url = URL.createObjectURL(f);
-        blobUrlMap[f.webkitRelativePath||f.name] = url;
-        blobUrlMap[f.name] = url;
-      } catch(e){}
-    }
-    let combinedCss = '';
-    for(const f of csses) {
-      try { const css = await readAsText(f); combinedCss += `\n/* ${f.name} */\n` + css; } catch(e){}
-    }
-    let mainHtml = htmls.find(f=>f.name.toLowerCase()==='index.html') || htmls[0];
-    if(mainHtml) {
-      try {
-        let html = await readAsText(mainHtml);
-        // 替换相对路径图片
-        const dir = (mainHtml.webkitRelativePath||mainHtml.name).replace(/[^/]*$/,'');
-        html = html.replace(/(src|href)=["']([^"']+)["']/gi, (m,attr,url)=>{
-          if(url.match(/^(https?:|data:|#|\/\/)/)) return m;
-          const key = resolveRel(dir, url);
-          return blobUrlMap[key] ? `${attr}="${blobUrlMap[key]}"` : m;
-        });
-        const parsed = parseHtml(html);
-        editor.setComponents(parsed.body);
-        editor.setStyle(parsed.style + '\n' + combinedCss);
-        editor.refresh();
-        updateComponentCount();
-        updateStatus(`已加载 ${mainHtml.name} + ${csses.length} CSS + ${imgs.length} 资源`);
-        toast(`成功导入项目文件`, 'success');
-      } catch(e) { toast('导入HTML失败: '+e.message, 'error'); }
-    } else if(csses.length) {
-      editor.setStyle((editor.getCss()||'')+'\n'+combinedCss);
-      editor.refresh();
-      updateStatus(`已导入 ${csses.length} CSS 文件`);
-      toast(`已导入CSS`, 'success');
+  // ==================== 导出 ====================
+  function exportProject() {
+    if (!editor) return;
+    if (activeFileIndex >=0) {
+      const file = projectFiles[activeFileIndex];
+      if (file.type === 'html') {
+        const full = `<!DOCTYPE html>\n<html>\n<head><meta charset="UTF-8"><style>\n${file.content.style}\n</style></head>\n<body>\n${file.content.body}\n</body>\n</html>`;
+        downloadText(full, file.name);
+      } else {
+        downloadText(file.content, file.name);
+      }
     } else {
-      toast('未选择可导入的HTML/CSS', 'warning');
+      const html = editor.getHtml(), css = editor.getCss();
+      const full = `<!DOCTYPE html>\n<html>\n<head><meta charset="UTF-8"><style>\n${css}\n</style></head>\n<body>\n${html}\n</body>\n</html>`;
+      downloadText(full, 'exported.html');
     }
-    setTimeout(cleanupBlobs, 60000);
+    toast('导出成功', 'success');
   }
 
-  // 单文件导入
-  async function importSingleHtml(file) {
-    if(!editor) { toast('编辑器未就绪', 'error'); return; }
-    try {
-      const html = await readAsText(file);
-      const parsed = parseHtml(html);
-      editor.setComponents(parsed.body);
-      editor.setStyle(parsed.style);
-      editor.refresh();
-      updateComponentCount();
-      updateStatus('已加载: '+file.name);
-      toast('导入HTML成功', 'success');
-    } catch(e) { toast('导入失败: '+e.message, 'error'); }
-  }
-  async function importSingleCss(file) {
-    if(!editor) { toast('编辑器未就绪', 'error'); return; }
-    try {
-      const css = await readAsText(file);
-      editor.setStyle((editor.getCss()||'')+'\n/* '+file.name+' */\n'+css);
-      editor.refresh();
-      updateStatus('已导入CSS: '+file.name);
-      toast('导入CSS成功', 'success');
-    } catch(e) { toast('导入失败', 'error'); }
+  function downloadText(text, filename) {
+    const blob = new Blob([text], {type:'text/plain'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
   }
 
   // ==================== 事件绑定 ====================
@@ -438,25 +631,18 @@
   });
   document.getElementById('btn-import-folder').addEventListener('click', ()=>document.getElementById('file-input-folder').click());
   document.getElementById('file-input-folder').addEventListener('change', (e)=>{
-    if(e.target.files.length) showFileBrowser(Array.from(e.target.files));
+    if(e.target.files.length) importFolderFiles(Array.from(e.target.files));
     e.target.value='';
   });
-  document.getElementById('btn-export').addEventListener('click', ()=>{
-    if(!editor) return;
-    const html = editor.getHtml(), css = editor.getCss();
-    const full = `<!DOCTYPE html>\n<html>\n<head><meta charset="UTF-8"><style>\n${css}\n</style></head>\n<body>\n${html}\n</body>\n</html>`;
-    const blob = new Blob([full],{type:'text/html'});
-    const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='exported.html'; a.click();
-    toast('导出成功', 'success');
-  });
+  document.getElementById('btn-export').addEventListener('click', exportProject);
   document.getElementById('btn-clear').addEventListener('click', ()=>{
     if(!editor) return;
-    if(confirm('清空画布？')) { editor.setComponents(''); editor.setStyle(''); editor.refresh(); updateComponentCount(); updateStatus('画布已清空'); }
+    if(confirm('清空画布？')) { editor.setComponents(''); editor.setStyle(''); projectFiles=[]; activeFileIndex=-1; renderFileTree(); editor.refresh(); updateComponentCount(); updateStatus('画布已清空'); }
   });
 
   // 全局拖放
   let dragCnt=0;
-  document.addEventListener('dragenter', e=>{ e.preventDefault(); dragCnt++; if(dragCnt===1) document.body.style.outline='3px solid var(--brand)'; });
+  document.addEventListener('dragenter', e=>{ e.preventDefault(); dragCnt++; if(dragCnt===1) document.body.style.outline='2px solid var(--brand)'; });
   document.addEventListener('dragleave', e=>{ e.preventDefault(); dragCnt--; if(dragCnt<=0){ dragCnt=0; document.body.style.outline=''; } });
   document.addEventListener('dragover', e=>e.preventDefault());
   document.addEventListener('drop', async e=>{
@@ -466,7 +652,6 @@
       let hasDir = false;
       for(let i=0;i<items.length;i++) if(items[i].webkitGetAsEntry?.()?.isDirectory) hasDir=true;
       if(hasDir) {
-        const entries = []; for(let i=0;i<items.length;i++) { const entry = items[i].webkitGetAsEntry(); if(entry) entries.push(entry); }
         const allFiles = [];
         async function traverse(entry, path='') {
           if(entry.isFile) return new Promise(res => entry.file(file => { file._relativePath = path+file.name; allFiles.push(file); res(); }));
@@ -477,26 +662,29 @@
             for(const e of entries) await traverse(e, path+entry.name+'/');
           }
         }
-        for(const entry of entries) await traverse(entry);
-        if(allFiles.length) showFileBrowser(allFiles);
+        for(let i=0;i<items.length;i++) {
+          const entry = items[i].webkitGetAsEntry();
+          if(entry) await traverse(entry);
+        }
+        if(allFiles.length) importFolderFiles(allFiles);
       } else {
         const files = e.dataTransfer.files;
         for(const f of files) {
-          if(isHtml(f.name)) await importSingleHtml(f);
-          else if(isCss(f.name)) await importSingleCss(f);
+          if(isHtmlFile(f.name)) await importSingleHtml(f);
+          else if(isCssFile(f.name)) await importSingleCss(f);
         }
       }
     }
   });
 
-  // ==================== 初始化 GrapesJS ====================
+  // ==================== 初始化编辑器 ====================
   function initEditor() {
     if (typeof grapesjs === 'undefined') {
       document.getElementById('load-error').style.display = 'block';
-      updateStatus('GrapesJS 未加载，请刷新或检查网络');
+      updateStatus('GrapesJS 未加载');
       return;
     }
-    if (editor) { editor.destroy(); $('#gjs-container').innerHTML=''; }
+    if (editor) { editor.destroy(); document.getElementById('gjs-container').innerHTML=''; }
     try {
       editor = grapesjs.init({
         container: '#gjs-container',
@@ -508,10 +696,9 @@
         pluginsOpts: {
           'grapesjs-preset-webpage': {
             blocksBasicOpts: { blocks: ['text','image','video','map','column1','column2','column3','column3-7','text-image','link','quote'], flexGrid: true },
-            navbarOpts: true, formsOpts: true, exportOpts: true, customCodeOpts: true,
+            navbarOpts: true, formsOpts: true, exportOpts: true,
           }
         },
-        // 正确的富文本配置项
         rte: {
           actions: ['bold','italic','underline','strikethrough','fontSize','foreColor','backColor','link','unlink','paragraph','heading','alignLeft','alignCenter','alignRight','alignJustify','undo','redo','removeFormat'],
           fontSize: ['8','10','12','14','16','18','24','32','48','64']
@@ -526,24 +713,37 @@
         ]}]},
       });
 
-      editor.on('component:add component:remove component:update', ()=>{ updateComponentCount(); if(codePanelVisible) refreshCodeContent(); });
-      editor.on('style:update', ()=>{ if(codePanelVisible && currentCodeTab==='css') refreshCodeContent(); });
+      editor.on('component:add component:remove component:update', ()=>{
+        updateComponentCount();
+        if(activeFileIndex >=0 && projectFiles[activeFileIndex]?.type==='html') {
+          saveCurrentFileContent();
+        }
+        if(codePanelVisible) refreshCodeContent();
+      });
+      editor.on('style:update', ()=>{
+        if(activeFileIndex >=0 && projectFiles[activeFileIndex]?.type==='html') saveCurrentFileContent();
+        if(codePanelVisible && currentCodeTab==='css') refreshCodeContent();
+      });
 
-      editor.setComponents('<div style="padding:40px;text-align:center;"><h1>👋 欢迎使用编辑器</h1><p>拖拽组件或导入文件开始创作</p></div>');
+      editor.setComponents('<div style="padding:40px;text-align:center;"><h1>👋 欢迎使用编辑器</h1><p>导入文件夹或拖拽组件开始创作</p></div>');
       editor.refresh();
       updateComponentCount();
-      updateStatus('就绪');
+      updateStatus('就绪 — 开始导入或拖拽');
     } catch(e) {
       console.error(e);
       updateStatus('编辑器初始化失败');
-      toast('编辑器初始化失败，请查看控制台', 'error');
+      toast('编辑器初始化失败', 'error');
     }
   }
 
-  // ==================== 启动 ====================
-  window.addEventListener('beforeunload', ()=>{ cleanupBlobs(); if(editor) editor.destroy(); });
+  // 关闭前清理
+  window.addEventListener('beforeunload', ()=>{
+    for (let k in blobUrlMap) URL.revokeObjectURL(blobUrlMap[k]);
+    if(editor) editor.destroy();
+  });
+
   initEditor();
-  console.log('✅ GrapesJS Pro 已启动');
+  console.log('✅ GrapesJS Pro+ 文件树版已启动');
 })();
 </script>
 </body>
